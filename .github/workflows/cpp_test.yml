@@ -1,0 +1,23 @@
+name: C++ CI Pipeline
+
+# Trigger: Run this whenever I push code to the main branch
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    # Run this on a standard Linux machine (hosted by GitHub)
+    runs-on: ubuntu-latest
+
+    steps:
+    # 1. Check out your code (copy it from the repo to the runner)
+    - uses: actions/checkout@v3
+
+    # 2. Compile the code (just like you did in Docker)
+    - name: Compile C++ Code
+      run: g++ -o myapp main.cpp
+
+    # 3. Run the code
+    - name: Run Application
+      run: ./myapp
